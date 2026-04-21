@@ -1,0 +1,321 @@
+{
+  "info": {
+    "name": "User Management System",
+    "description": "Complete API collection for User Management System — CRUD, filtering, querying, and index testing.",
+    "_postman_id": "user-mgmt-collection-v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. CRUD Operations",
+      "item": [
+        {
+          "name": "1.1 Create User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/users", "host": ["{{baseUrl}}"], "path": ["api","users"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice Johnson\",\n  \"email\": \"alice.johnson@example.com\",\n  \"age\": 28,\n  \"hobbies\": [\"reading\", \"coding\", \"yoga\"],\n  \"bio\": \"Passionate software developer who loves building scalable web applications.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "1.2 Create User — Validation Error (short name)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/users", "host": ["{{baseUrl}}"], "path": ["api","users"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Al\",\n  \"email\": \"al@example.com\",\n  \"age\": 25\n}"
+            }
+          }
+        },
+        {
+          "name": "1.3 Create User — Invalid Email",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/users", "host": ["{{baseUrl}}"], "path": ["api","users"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bob Smith\",\n  \"email\": \"not-an-email\",\n  \"age\": 30\n}"
+            }
+          }
+        },
+        {
+          "name": "1.4 Get All Users (Page 1, Limit 10)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/users?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","users"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "1.5 Get All Users — Sorted by name ASC",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/users?page=1&limit=10&sortBy=name&order=asc",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","users"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "sortBy", "value": "name" },
+                { "key": "order", "value": "asc" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "1.6 Get All Users — Sorted by age DESC",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/users?page=1&limit=10&sortBy=age&order=desc",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","users"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "sortBy", "value": "age" },
+                { "key": "order", "value": "desc" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "1.7 Get All Users — Page 2",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/users?page=2&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","users"],
+              "query": [
+                { "key": "page", "value": "2" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "1.8 Get User by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","users","{{userId}}"]
+            }
+          }
+        },
+        {
+          "name": "1.9 Update User by ID",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","users","{{userId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"age\": 30,\n  \"hobbies\": [\"reading\", \"cycling\", \"gaming\"],\n  \"bio\": \"Updated bio: experienced full-stack developer.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "1.10 Delete User by ID",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","users","{{userId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Bulk Operations",
+      "item": [
+        {
+          "name": "2.1 Bulk Insert 5 Users",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/users/bulk", "host": ["{{baseUrl}}"], "path": ["api","users","bulk"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"users\": [\n    {\n      \"name\": \"Charlie Brown\",\n      \"email\": \"charlie.brown@example.com\",\n      \"age\": 25,\n      \"hobbies\": [\"football\", \"music\"],\n      \"bio\": \"Backend engineer who enjoys optimizing database queries and performance.\"\n    },\n    {\n      \"name\": \"Diana Prince\",\n      \"email\": \"diana.prince@example.com\",\n      \"age\": 32,\n      \"hobbies\": [\"yoga\", \"painting\", \"travelling\"],\n      \"bio\": \"Creative designer with a knack for user experience and interface design.\"\n    },\n    {\n      \"name\": \"Ethan Hunt\",\n      \"email\": \"ethan.hunt@example.com\",\n      \"age\": 40,\n      \"hobbies\": [\"cycling\", \"photography\"],\n      \"bio\": \"DevOps specialist focused on CI/CD pipelines and container orchestration.\"\n    },\n    {\n      \"name\": \"Fiona Green\",\n      \"email\": \"fiona.green@example.com\",\n      \"age\": 22,\n      \"hobbies\": [\"coding\", \"chess\"],\n      \"bio\": \"Data scientist exploring machine learning and artificial intelligence.\"\n    },\n    {\n      \"name\": \"George Miller\",\n      \"email\": \"george.miller@example.com\",\n      \"age\": 35,\n      \"hobbies\": [\"cricket\", \"cooking\", \"swimming\"],\n      \"bio\": \"Full-stack engineer experienced in Node.js, React and cloud platforms.\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "2.2 Delete All Users (Reset)",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/users/all", "host": ["{{baseUrl}}"], "path": ["api","users","all"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Querying & Filtering",
+      "item": [
+        {
+          "name": "3.1 Search by Name — 'alice'",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/users/search?name=alice",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","users","search"],
+              "query": [{ "key": "name", "value": "alice" }]
+            }
+          }
+        },
+        {
+          "name": "3.2 Search by Name — 'ar' (partial)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/users/search?name=ar",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","users","search"],
+              "query": [{ "key": "name", "value": "ar" }]
+            }
+          }
+        },
+        {
+          "name": "3.3 Filter by Email domain",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/users/filter?email=example.com",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","users","filter"],
+              "query": [{ "key": "email", "value": "example.com" }]
+            }
+          }
+        },
+        {
+          "name": "3.4 Filter by Age Range (25–40)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/users/filter?minAge=25&maxAge=40",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","users","filter"],
+              "query": [
+                { "key": "minAge", "value": "25" },
+                { "key": "maxAge", "value": "40" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "3.5 Filter by Email + Age",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/users/filter?email=example.com&minAge=20&maxAge=35",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","users","filter"],
+              "query": [
+                { "key": "email", "value": "example.com" },
+                { "key": "minAge", "value": "20" },
+                { "key": "maxAge", "value": "35" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "3.6 Filter by Hobbies — coding",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/users/hobbies?hobbies=coding",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","users","hobbies"],
+              "query": [{ "key": "hobbies", "value": "coding" }]
+            }
+          }
+        },
+        {
+          "name": "3.7 Filter by Hobbies — multiple (reading, gaming)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/users/hobbies?hobbies=reading,gaming",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","users","hobbies"],
+              "query": [{ "key": "hobbies", "value": "reading,gaming" }]
+            }
+          }
+        },
+        {
+          "name": "3.8 Text Search — 'developer'",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/users/text-search?q=developer",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","users","text-search"],
+              "query": [{ "key": "q", "value": "developer" }]
+            }
+          }
+        },
+        {
+          "name": "3.9 Text Search — 'machine learning'",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/users/text-search?q=machine+learning",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","users","text-search"],
+              "query": [{ "key": "q", "value": "machine learning" }]
+            }
+          }
+        },
+        {
+          "name": "3.10 Text Search — 'cloud architect'",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/users/text-search?q=cloud+architect",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","users","text-search"],
+              "query": [{ "key": "q", "value": "cloud architect" }]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
